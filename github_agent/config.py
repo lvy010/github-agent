@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 
@@ -48,7 +49,8 @@ def _detect_model(env: dict[str, str], provider: str) -> str:
 
 
 def load_settings() -> Settings:
-    load_dotenv()
+    env_path = Path(__file__).resolve().parent.parent / ".env"
+    load_dotenv(dotenv_path=env_path)
     env = dict(os.environ)
     provider = _detect_provider(env)
     model = _detect_model(env, provider)

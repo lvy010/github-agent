@@ -2,7 +2,7 @@
 
 GitHub Agent 是一个自主 GitHub 调研代理，能够对任意 GitHub 用户或仓库进行结构化调研、自动化分析与交互式问答。它会先拆解问题、抓取数据、验证完整性，再给出清晰的结论与行动建议。
 
-<img width="960" height="640" alt="GitHub Agent Screenshot" src="https://github.com/user-attachments/assets/placeholder" />
+<img width="960" height="640" alt="GitHub Agent Architecture" src="./png/design.png" />
 
 ## Overview
 
@@ -54,6 +54,10 @@ cp .env.example .env
 ```bash
 python -m github_agent start
 ```
+
+演示效果（Ink UI）：
+
+<img width="960" alt="GitHub Agent Demo" src="./png/example.gif" />
 
 单次查询：
 ```bash
