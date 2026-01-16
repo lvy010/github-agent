@@ -33,7 +33,15 @@ class AnswerAgent:
         history: list[tuple[str, str]] | None,
     ) -> str:
         prompt = self._build_prompt(query, result, history)
-        return self.provider.generate(prompt)
+        try:
+            return self.provider.generate(prompt)
+        except Exception as exc:
+            fallback = self._respond_with_template(query, result, history)
+            return (
+                "LLM 调用失败，已回退为结构化摘要。\n"
+                f"错误信息: {exc}\n\n"
+                f"{fallback}"
+            )
 
     def _respond_with_template(
         self,

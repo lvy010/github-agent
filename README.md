@@ -57,7 +57,28 @@ python -m github_agent start
 
 单次查询：
 ```bash
-python -m github_agent query "帮我调研 GitHub 用户 @torvalds 的技术风格"
+python -m github_agent query "帮我调研 GitHub 用户 XXXXX 的技术风格"
+```
+
+## Ink 终端 UI（Bun + React + Ink）
+
+此模式使用 Bun/Ink 作为前端，Python 作为后端 API。
+
+1) 启动后端 API：
+```bash
+python -m github_agent serve --host 127.0.0.1 --port 8910
+```
+
+2) 启动 Ink UI（另一个终端）：
+```bash
+cd ui
+bun install
+bun start
+```
+
+可选：自定义 API 地址
+```bash
+GITHUB_AGENT_API=http://127.0.0.1:8910 bun start
 ```
 
 内置命令：

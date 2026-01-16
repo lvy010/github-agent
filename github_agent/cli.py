@@ -14,6 +14,7 @@ from github_agent.config import load_settings
 from github_agent.llm.provider import build_provider
 from github_agent.orchestrator import Orchestrator
 from github_agent.parsing import Target, parse_target
+from github_agent.server import run_server
 from github_agent.tools.github_api import GitHubClient
 
 
@@ -246,6 +247,12 @@ def query(text: str) -> None:
         console.print("请在问题中指定 GitHub 用户或仓库，例如 @torvalds 或 torvalds/linux")
         raise typer.Exit(code=2)
     _handle_query(orchestrator, text, target, history=[])
+
+
+@app.command()
+def serve(host: str = "127.0.0.1", port: int = 8910) -> None:
+    """启动本地 HTTP API，供 Ink UI 调用。"""
+    run_server(host=host, port=port)
 
 
 def main() -> None:

@@ -24,3 +24,8 @@ dist/
 # OS
 .DS_Store
 
+# UI (Bun/Ink)
+ui/node_modules/
+ui/.bun/
+ui/dist/
+
