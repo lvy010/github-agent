@@ -1,91 +1,93 @@
 # GitHub Agent 🤖
 
-GitHub Agent 是一个自主 GitHub 调研代理，能够对任意 GitHub 用户或仓库进行结构化调研、自动化分析与交互式问答。它会先拆解问题、抓取数据、验证完整性，再给出清晰的结论与行动建议。
+[中文 README](./README.zh-CN.md)
+
+GitHub Agent is an autonomous GitHub research agent. It can analyze any GitHub user or repository with structured research, automated data collection, and interactive Q&A. It decomposes the task, fetches data, validates completeness, then returns clear conclusions and actionable suggestions.
 
 <img width="960" height="640" alt="GitHub Agent Architecture" src="./png/design.png" />
 
 ## Overview
 
-GitHub Agent 将复杂的 GitHub 调研问题转化为可执行的任务清单，并自动获取用户/仓库数据（profile、stars、languages、contributors、README 等），持续自检与迭代，最终给出可信、可复用的调研结果。
+GitHub Agent turns complex GitHub research requests into actionable task lists. It automatically collects user/repo data (profile, stars, languages, contributors, README, etc.), continuously checks completeness, and outputs reliable, reusable research results.
 
 **Key Capabilities:**
-- **智能任务拆解**：自动把问题分解为可执行步骤
-- **自主执行**：选择合适的 GitHub 数据接口并完成抓取
-- **自我校验**：检测数据缺口并提示补充或重试
-- **仓库/用户画像**：自动整理关键指标与画像
-- **安全机制**：限制步骤与循环，避免失控执行
-- **连续对话追问**：保留上下文与目标，支持多轮追踪
-- **搜索与洞察**：内置搜索/话题/Issue/PR 分析命令
+- **Task decomposition**: break queries into executable steps
+- **Autonomous execution**: choose appropriate GitHub data APIs and fetch data
+- **Self-validation**: detect missing data and prompt for missing info or retry
+- **Repo/User profiling**: summarize key metrics and insights
+- **Safety guardrails**: limit steps/loops to avoid runaway execution
+- **Conversational follow-ups**: keep context and goals for multi-turn work
+- **Search & insights**: built-in search/topic/Issue/PR analysis commands
 
 ## Prerequisites
 
 - Python 3.9+
 - OpenAI API Key
-- GitHub API Token（建议，用于提升速率与权限）
-- Tavily API Key（可选，用于网页检索辅助）
+- GitHub API Token (recommended for rate limits/permissions)
+- Tavily API Key (optional, for web search)
 
-## 安装
+## Installation
 
-1) 克隆仓库：
+1) Clone the repo:
 ```bash
 git clone https://github.com/your-org/github-agent.git
 cd github-agent
 ```
 
-2) 安装依赖：
+2) Install dependencies:
 ```bash
 pip install -r requirements.txt
 ```
 
-3) 配置环境变量：
+3) Configure environment variables:
 ```bash
-# 复制示例环境文件
+# Copy example env file
 cp .env.example .env
 
-# 编辑 .env 填写 Key
+# Edit .env and fill keys
 # OPENAI_API_KEY=your-openai-api-key
 # GITHUB_TOKEN=your-github-token
 # TAVILY_API_KEY=your-tavily-api-key
 ```
 
-## 使用方法
+## Usage
 
-交互模式（推荐）：
+Interactive mode (recommended):
 ```bash
 python -m github_agent start
 ```
 
-演示效果（Ink UI）：
+Demo (Ink UI):
 
 <img width="960" alt="GitHub Agent Demo" src="./png/example.gif" />
 
-单次查询：
+Single query:
 ```bash
 python -m github_agent query "帮我调研 GitHub 用户 XXXXX 的技术风格"
 ```
 
-## Ink 终端 UI（Bun + React + Ink）
+## Ink Terminal UI (Bun + React + Ink)
 
-此模式使用 Bun/Ink 作为前端，Python 作为后端 API。
+This mode uses Bun/Ink as the frontend and Python as the backend API.
 
-1) 启动后端 API：
+1) Start the backend API:
 ```bash
 python -m github_agent serve --host 127.0.0.1 --port 8910
 ```
 
-2) 启动 Ink UI（另一个终端）：
+2) Start the Ink UI (another terminal):
 ```bash
 cd ui
 bun install
 bun start
 ```
 
-可选：自定义 API 地址
+Optional: custom API URL
 ```bash
 GITHUB_AGENT_API=http://127.0.0.1:8910 bun start
 ```
 
-内置命令：
+Built-in commands:
 ```
 /user <username>         设置当前用户目标
 /repo <owner>/<repo>     设置当前仓库目标
@@ -98,7 +100,7 @@ GITHUB_AGENT_API=http://127.0.0.1:8910 bun start
 /exit                   退出
 ```
 
-## 示例查询
+## Example Queries
 
 - “分析 @torvalds 的开源贡献重点与技术偏好”
 - “对仓库 torvalds/linux 做一个维护者视角的调研报告”
@@ -107,7 +109,7 @@ GITHUB_AGENT_API=http://127.0.0.1:8910 bun start
 - “分析 torvalds/linux 的 Issues 与 PR 处理节奏”
 - “搜索 topic:agent 的高星仓库并对比定位”
 
-GitHub Agent 将自动：
+GitHub Agent will:
 1. 识别目标用户或仓库
 2. 拉取必要的 GitHub 数据
 3. 完成结构化分析与验证
@@ -115,42 +117,42 @@ GitHub Agent 将自动：
 
 ## Architecture
 
-GitHub Agent 使用多代理架构：
+GitHub Agent uses a multi-agent architecture:
 
-- **Planning Agent**：问题拆解与任务规划
-- **Action Agent**：数据抓取与工具执行
-- **Validation Agent**：数据完整性与任务校验
-- **Answer Agent**：输出总结、洞察与建议
+- **Planning Agent**: problem decomposition and task planning
+- **Action Agent**: data fetching and tool execution
+- **Validation Agent**: data completeness checks
+- **Answer Agent**: final summary, insights, and recommendations
 
 ## Tech Stack
 
-- **语言**：Python
-- **CLI**：Typer + Rich
-- **数据抓取**：GitHub REST API
-- **LLM**：OpenAI（可选）
-- **配置管理**：python-dotenv
+- **Language**: Python
+- **CLI**: Typer + Rich
+- **Data**: GitHub REST API
+- **LLM**: OpenAI (optional)
+- **Config**: python-dotenv
 
-## 切换模型
+## Switch Models
 
-在交互模式中使用：
+In interactive mode:
 ```
 /model gpt-4.1-mini
 ```
 
-或通过环境变量：
+Or via environment variables:
 ```
 GITHUB_AGENT_MODEL=gpt-4.1-mini
 GITHUB_AGENT_PROVIDER=openai
 ```
 
-## 如何贡献
+## Contributing
 
-1. Fork 仓库
-2. 创建分支
-3. 提交改动
-4. 发起 Pull Request
+1. Fork the repo
+2. Create a branch
+3. Commit your changes
+4. Open a Pull Request
 
-**提示**：保持 PR 小而清晰，便于快速 review 和合并。
+**Tip**: Keep PRs small and focused for faster review and merge.
 
 ## License
 
