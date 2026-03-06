@@ -57,10 +57,6 @@ Interactive mode (recommended):
 python -m github_agent start
 ```
 
-Demo (Ink UI):
-
-<img width="960" alt="GitHub Agent Demo" src="./png/example.gif" />
-
 Single query:
 ```bash
 python -m github_agent query "帮我调研 GitHub 用户 XXXXX 的技术风格"
@@ -154,7 +150,5 @@ GITHUB_AGENT_PROVIDER=openai
 
 **Tip**: Keep PRs small and focused for faster review and merge.
 
-## License
-
-MIT License
+My related projects: [Issues-bot](https://github.com/lvy010/Issues-bot)
 
